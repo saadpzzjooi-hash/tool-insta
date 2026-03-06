@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Tool Insta</title>
+<style>
+
+body{
+background:#0a0a0a;
+font-family:Arial;
+color:white;
+text-align:center;
+}
+
+header{
+padding:40px;
+}
+
+h1{
+color:red;
+font-size:40px;
+}
+
+button{
+background:red;
+border:none;
+padding:15px 30px;
+color:white;
+font-size:18px;
+border-radius:10px;
+cursor:pointer;
+margin:10px;
+}
+
+button:hover{
+background:#ff0000;
+box-shadow:0 0 20px red;
+}
+
+.box{
+background:#111;
+padding:30px;
+margin:20px;
+border-radius:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Tool Insta</h1>
+<p>مرحبا بك 👋</p>
+<p>هاد الموقع فيه أفضل الأدوات لإنستغرام باش تطور الكونت ديالك</p>
+</header>
+
+<div class="box">
+
+<h2>الحساب الرسمي</h2>
+
+<p>Username: saadpzzjo.oi</p>
+
+<a href="https://instagram.com/saadpzzjo.oi">
+<button>Follow on Instagram</button>
+</a>
+
+</div>
+
+<div class="box">
+
+<h2>Instagram Tools</h2>
+
+<button>Hashtag Generator</button>
+
+<button>Bio Generator</button>
+
+<button>Caption Generator</button>
+
+<button>Creator Tools</button>
+
+</div>
+
+<div class="box">
+
+<h2>AI Assistant</h2>
+
+<input type="text" id="question" placeholder="طرح سؤال..." style="padding:10px;width:200px;">
+<button onclick="reply()">Send</button>
+
+<p id="answer"></p>
+
+</div>
+
+<script>
+
+function reply(){
+
+var q = document.getElementById("question").value;
+
+var a = "مرحبا 👋 إلى بغيتي مساعدة استعمل الأدوات ديال الموقع.";
+
+if(q.includes("انستقرام")){
+a="الأدوات ديال الانستقرام موجودة فوق.";
+}
+
+if(q.includes("هاشتاغ")){
+a="استعمل Hashtag Generator.";
+}
+
+document.getElementById("answer").innerText=a;
+
+}
+
+</script>
+
+<footer style="margin-top:50px">
+Tool Insta © 2026
+</footer>
+
+</body>
+</html>
