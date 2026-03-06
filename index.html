@@ -2,74 +2,130 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Tool Insta</title>
+
 <style>
 
 body{
-background:#0a0a0a;
-font-family:Arial;
+background:#050505;
 color:white;
+font-family:Arial;
 text-align:center;
-}
-
-header{
-padding:40px;
+margin:0;
 }
 
 h1{
-color:red;
-font-size:40px;
+color:#ff0000;
+text-shadow:0 0 20px red;
 }
 
 button{
-background:red;
-border:none;
-padding:15px 30px;
-color:white;
-font-size:18px;
-border-radius:10px;
-cursor:pointer;
+background:#111;
+color:red;
+border:1px solid red;
+padding:12px 25px;
 margin:10px;
+border-radius:10px;
+font-size:16px;
+box-shadow:0 0 15px red;
+cursor:pointer;
+transition:0.3s;
 }
 
 button:hover{
-background:#ff0000;
+background:red;
+color:black;
+}
+
+.card{
+background:#111;
+border:1px solid red;
+margin:20px;
+padding:20px;
+border-radius:15px;
 box-shadow:0 0 20px red;
 }
 
-.box{
+.tools{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.ai-box{
+position:fixed;
+bottom:20px;
+right:20px;
 background:#111;
-padding:30px;
-margin:20px;
-border-radius:15px;
+border:1px solid red;
+padding:15px;
+border-radius:10px;
+width:250px;
+box-shadow:0 0 20px red;
+}
+
+input{
+width:90%;
+padding:10px;
+margin-top:10px;
+background:black;
+border:1px solid red;
+color:white;
 }
 
 </style>
+
 </head>
 
 <body>
 
-<header>
-<h1>Tool Insta</h1>
-<p>مرحبا بك 👋</p>
-<p>هاد الموقع فيه أفضل الأدوات لإنستغرام باش تطور الكونت ديالك</p>
-</header>
+<!-- welcome -->
 
-<div class="box">
+<div id="welcome">
 
-<h2>الحساب الرسمي</h2>
+<h1>مرحبا بك في Tool Insta</h1>
 
-<p>Username: saadpzzjo.oi</p>
+<p>
+مرحبا بيك 👋<br>
+هاد الموقع فيه أفضل الأدوات لإنستغرام باش تطور الكونت ديالك.
+</p>
 
-<a href="https://instagram.com/saadpzzjo.oi">
-<button>Follow on Instagram</button>
-</a>
+<button onclick="login()">دخول</button>
+
+<button>إنشاء حساب</button>
 
 </div>
 
-<div class="box">
+<!-- dashboard -->
+
+<div id="dashboard" style="display:none">
+
+<h1>Tool Insta</h1>
+
+<p>
+تابع الحساب الرسمي باش توصلك آخر الأدوات والتحديثات
+</p>
+
+<p>
+إلى بغيتي توصلك الأدوات الجديدة تابع الحساب ديالنا فـ إنستغرام
+</p>
+
+<div class="card">
+
+<img src="https://i.imgur.com/6VBx3io.png" width="120">
+
+<h2>saad_insta_tools</h2>
+
+<button onclick="follow()">Follow on Instagram</button>
+
+</div>
 
 <h2>Instagram Tools</h2>
+
+<div class="tools">
 
 <button>Hashtag Generator</button>
 
@@ -81,42 +137,67 @@ border-radius:15px;
 
 </div>
 
-<div class="box">
+</div>
 
-<h2>AI Assistant</h2>
+<!-- AI Chat -->
 
-<input type="text" id="question" placeholder="طرح سؤال..." style="padding:10px;width:200px;">
-<button onclick="reply()">Send</button>
+<div class="ai-box">
 
-<p id="answer"></p>
+<h3>AI Assistant</h3>
+
+<p id="aiResponse">مرحبا! كيف أقدر نعاونك؟</p>
+
+<input type="text" id="userInput" placeholder="اكتب سؤالك">
+
+<button onclick="askAI()">إرسال</button>
 
 </div>
 
 <script>
 
-function reply(){
+function login(){
 
-var q = document.getElementById("question").value;
+document.getElementById("welcome").style.display="none";
+document.getElementById("dashboard").style.display="block";
 
-var a = "مرحبا 👋 إلى بغيتي مساعدة استعمل الأدوات ديال الموقع.";
-
-if(q.includes("انستقرام")){
-a="الأدوات ديال الانستقرام موجودة فوق.";
 }
 
-if(q.includes("هاشتاغ")){
-a="استعمل Hashtag Generator.";
+function follow(){
+
+window.open("https://instagram.com/saad_insta_tools");
+
 }
 
-document.getElementById("answer").innerText=a;
+function askAI(){
+
+let q=document.getElementById("userInput").value;
+
+let r="";
+
+if(q.includes("هاشتاغ"))
+
+r="استعمل Hashtag Generator للحصول على أفضل الهاشتاغات.";
+
+else if(q.includes("بايو"))
+
+r="Bio Generator غادي يعاونك تصنع بايو احترافي.";
+
+else
+
+r="شكرا على سؤالك! أدوات Tool Insta غادي تعاونك تكبر حسابك.";
+
+document.getElementById("aiResponse").innerText=r;
 
 }
 
 </script>
 
-<footer style="margin-top:50px">
+<footer style="margin-top:40px;padding:20px;border-top:1px solid red">
+
 Tool Insta © 2026
+
 </footer>
 
 </body>
+
 </html>
